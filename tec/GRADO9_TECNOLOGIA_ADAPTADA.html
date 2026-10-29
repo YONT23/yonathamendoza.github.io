@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación de Periodo 4 — Tecnología (Robótica: Motores, Algoritmos y Control Remoto)</title>
+<style>
+:root {
+  --bg: #f4f7f6;
+  --surface: #ffffff;
+  --surface-2: #eef3f2;
+  --ink: #16211f;
+  --ink-soft: #4b5b58;
+  --border: #d7e2df;
+  --accent: #0f7a6d;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2f3ef;
+  --correct: #1a7f37;
+  --correct-bg: #e7f6ea;
+  --incorrect: #c0392b;
+  --incorrect-bg: #fdecea;
+  --amber: #a9660b;
+  --amber-bg: #fdf3e3;
+  --font: "Segoe UI", Verdana, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1715;
+    --surface: #16201d;
+    --surface-2: #1c2825;
+    --ink: #eaf3f0;
+    --ink-soft: #a9bdb8;
+    --border: #2b3b37;
+    --accent: #35c9b3;
+    --accent-ink: #06201b;
+    --accent-soft: #16342e;
+    --correct: #6fd18a;
+    --correct-bg: #163625;
+    --incorrect: #ff8a7a;
+    --incorrect-bg: #3a1e1c;
+    --amber: #e8b25a;
+    --amber-bg: #3a2c14;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1715;
+  --surface: #16201d;
+  --surface-2: #1c2825;
+  --ink: #eaf3f0;
+  --ink-soft: #a9bdb8;
+  --border: #2b3b37;
+  --accent: #35c9b3;
+  --accent-ink: #06201b;
+  --accent-soft: #16342e;
+  --correct: #6fd18a;
+  --correct-bg: #163625;
+  --incorrect: #ff8a7a;
+  --incorrect-bg: #3a1e1c;
+  --amber: #e8b25a;
+  --amber-bg: #3a2c14;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+  padding: 24px 14px 80px;
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+.header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 18px, transparent 18px 26px);
+  opacity: .6;
+}
+.eyebrow { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .02em; }
+.school { color: var(--ink-soft); font-size: 13px; margin-top: 2px; }
+h1 { font-size: 21px; margin: 10px 0 4px; }
+.meta { color: var(--ink-soft); font-size: 14px; margin-bottom: 4px; }
+.version-tag {
+  display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 700;
+}
+.field { margin-top: 14px; }
+.field label { display: block; font-size: 13.5px; color: var(--ink-soft); margin-bottom: 4px; }
+.field input {
+  width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--ink); font-size: 15px; font-family: var(--font);
+}
+.field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.instructions {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 18px; font-size: 14px; color: var(--ink-soft);
+}
+.instructions ul { margin: 6px 0 0; padding-left: 18px; }
+.section-title {
+  font-size: 14px; font-weight: 700; color: var(--accent); text-transform: none;
+  margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--accent-soft);
+}
+.stimulus {
+  background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 8px;
+  padding: 12px 14px; font-style: italic; color: var(--ink-soft); margin-bottom: 14px; font-size: 14.5px;
+}
+.q-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 16px; margin-bottom: 12px;
+}
+.q-text { font-weight: 600; margin-bottom: 10px; font-size: 15.5px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: 9px;
+  cursor: pointer; border: 1px solid transparent; margin-bottom: 4px; font-size: 14.5px;
+}
+.opt:hover { background: var(--surface-2); }
+.opt input { margin-top: 3px; accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; }
+.opt.correct { background: var(--correct-bg); border-color: var(--correct); }
+.opt.incorrect { background: var(--incorrect-bg); border-color: var(--incorrect); }
+.tf-row { display: flex; gap: 10px; margin-top: 4px; }
+.tf-row .opt { flex: 1; justify-content: center; text-align: center; }
+textarea {
+  width: 100%; min-height: 90px; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--ink); font-family: var(--font); font-size: 14.5px; resize: vertical;
+}
+textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.badge {
+  display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+  margin-left: 8px; vertical-align: middle;
+}
+.badge.obj { background: var(--accent-soft); color: var(--accent); }
+.badge.open { background: var(--amber-bg); color: var(--amber); }
+.feedback-line {
+  margin-top: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 8px;
+}
+.feedback-line.ok { background: var(--correct-bg); color: var(--correct); }
+.feedback-line.bad { background: var(--incorrect-bg); color: var(--incorrect); }
+.feedback-line.review { background: var(--amber-bg); color: var(--amber); }
+.actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+button {
+  font-family: var(--font); font-size: 15px; font-weight: 700; padding: 12px 20px;
+  border-radius: 10px; border: none; cursor: pointer; transition: transform .08s ease;
+}
+button:active { transform: scale(0.98); }
+#submitBtn { background: var(--accent); color: var(--accent-ink); flex: 1; min-width: 180px; }
+#submitBtn:disabled { opacity: .55; cursor: not-allowed; }
+#saveBtn { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); }
+#saveBtn:disabled { opacity: .45; cursor: not-allowed; }
+.results {
+  display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px; margin-top: 22px; text-align: center;
+}
+.results.show { display: block; }
+.score-num { font-size: 42px; font-weight: 800; color: var(--accent); }
+.score-label { color: var(--ink-soft); font-size: 14px; }
+.note-open {
+  text-align: left; margin-top: 14px; font-size: 13.5px; color: var(--ink-soft);
+  background: var(--amber-bg); padding: 10px 12px; border-radius: 8px;
+}
+.save-status { font-size: 13px; color: var(--ink-soft); margin-top: 8px; min-height: 18px; }
+.required-hint { color: var(--incorrect); font-size: 13px; margin-top: 6px; display: none; }
+::selection { background: var(--accent-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="eyebrow">⚙️ TECNOLOGÍA E INFORMÁTICA</div>
+    <div class="school">Institución Educativa Siglo XXI — Riohacha, Guajira</div>
+    <h1>Evaluación de Periodo 4 — Tecnología (Robótica: Motores, Algoritmos y Control Remoto)</h1>
+    <div class="meta">Grado: 9° &nbsp;·&nbsp; Docente: Yonatha Mendoza Molina</div>
+    <div class="version-tag">Versión adaptada — PIAR (Matías Rozario / Laís Cotes / Gabriel Castilla / Henry Fragozo / Jorge Choles)</div>
+    <div class="field">
+      <label for="studentName">Nombre completo del estudiante</label>
+      <input type="text" id="studentName" placeholder="Escribe tu nombre" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="studentCourse">Curso</label>
+      <input type="text" id="studentCourse" placeholder="Ej: 6°A" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="instructions">
+    
+<strong>Instrucciones:</strong>
+<ul>
+<li>Puedes tomarte el tiempo que necesites, no hay límite estricto.</li>
+<li>Usa el banco de palabras de apoyo en todo momento.</li>
+<li><strong>Matías, Laís y Gabriel:</strong> pueden ampliar sus respuestas abiertas más allá de la plantilla.</li>
+<li><strong>Henry:</strong> completa la plantilla con el banco de palabras tal como está.</li>
+<li><strong>Jorge:</strong> puede escribir solo una palabra del banco o pedir ayuda para señalarla.</li>
+</ul>
+
+  </div>
+
+  <div id="quizForm"></div>
+
+  <div class="actions">
+    <button id="submitBtn">Enviar y calificar</button>
+  </div>
+  <div class="required-hint" id="requiredHint">Escribe tu nombre antes de enviar el examen.</div>
+
+  <div class="results" id="results">
+    <div class="score-num" id="scoreNum">0/0</div>
+    <div class="score-label">Puntaje en preguntas objetivas (selección y verdadero/falso)</div>
+    <div class="note-open" id="openNote"></div>
+    <div class="actions" style="justify-content:center;">
+      <button id="saveBtn">💾 Guardar evidencia</button>
+    </div>
+    <div class="save-status" id="saveStatus"></div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"id": 1, "type": "mc", "partTitle": "PARTE 1 — Selección (6 preguntas — 3 opciones con apoyo visual)", "stimulus": "Banco de palabras: Puente H 🔌↔️ (cambia la dirección del motor) · sensor ultrasónico 📡 (mide distancia) · if/else 🤔➡️ (decide según una condición) · Bluetooth 📶 (conexión sin cables)", "text": "El Puente H 🔌↔️ sirve para:", "options": ["cambiar la dirección del motor 🔄", "cargar la batería 🔋", "pintar el robot"], "correct": 0}, {"id": 2, "type": "mc", "text": "Un sensor ultrasónico 📡 sirve para:", "options": ["medir la distancia a un objeto", "tomar fotos 📷", "reproducir música 🎵"], "correct": 0}, {"id": 3, "type": "mc", "text": "Si inviertes los cables (+/-) del motor:", "options": ["el motor gira al revés 🔄", "el motor explota 💥", "no pasa nada"], "correct": 0}, {"id": 4, "type": "mc", "text": "El Bluetooth 📶 sirve para:", "options": ["conectar el celular con el robot sin cables", "medir el peso ⚖️", "pintar el circuito 🎨"], "correct": 0}, {"id": 5, "type": "mc", "text": "Un \"if/else\" 🤔➡️ en un programa sirve para:", "options": ["tomar una decisión según una condición", "apagar el computador 🔌", "borrar el código ❌"], "correct": 0}, {"id": 6, "type": "mc", "text": "En la sustentación final, lo más importante es:", "options": ["mostrar el problema, el diseño y una demo funcionando ✅", "solo leer el código en voz alta", "no decir nada"], "correct": 0}, {"id": 7, "type": "tf", "partTitle": "PARTE 2 — Verdadero (✅) o Falso (❌) (2 preguntas)", "text": "El Puente H 🔌↔️ permite cambiar la dirección de giro de un motor.", "correct": "V"}, {"id": 8, "type": "tf", "text": "El Bluetooth 📶 mide la temperatura.", "correct": "F"}, {"id": 9, "type": "open", "partTitle": "PARTE 3 — Completa (usa el banco de palabras)", "stimulus": "Banco de palabras: sensor ultrasónico · Bluetooth · motor", "text": "Un robot usa un ___________ para medir qué tan cerca está de un obstáculo."}, {"id": 10, "type": "open", "stimulus": "Banco de palabras: Puente H · sensor · Bluetooth", "text": "Para cambiar la dirección de un motor uso un ___________."}];
+const EXAM_META = { title: "Evaluación de Periodo 4 — Tecnología (Robótica: Motores, Algoritmos y Control Remoto)", grade: "9°", version: "Versión adaptada — PIAR (Matías Rozario / Laís Cotes / Gabriel Castilla / Henry Fragozo / Jorge Choles)" };
+
+const form = document.getElementById('quizForm');
+let partCounter = { current: null };
+
+QUESTIONS.forEach((q, idx) => {
+  if (q.partTitle && q.partTitle !== partCounter.current) {
+    partCounter.current = q.partTitle;
+    const h = document.createElement('div');
+    h.className = 'section-title';
+    h.textContent = q.partTitle;
+    form.appendChild(h);
+  }
+  if (q.stimulus) {
+    const s = document.createElement('div');
+    s.className = 'stimulus';
+    s.textContent = q.stimulus;
+    form.appendChild(s);
+  }
+
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.dataset.qid = q.id;
+
+  const qt = document.createElement('div');
+  qt.className = 'q-text';
+  qt.innerHTML = (idx + 1) + '. ' + q.text + (q.type === 'open' ? ' <span class="badge open">Abierta</span>' : ' <span class="badge obj">Objetiva</span>');
+  card.appendChild(qt);
+
+  if (q.type === 'mc') {
+    q.options.forEach((opt, oi) => {
+      const label = document.createElement('label');
+      label.className = 'opt';
+      label.innerHTML = '<input type="radio" name="q' + q.id + '" value="' + oi + '"> <span>' + opt + '</span>';
+      card.appendChild(label);
+    });
+  } else if (q.type === 'tf') {
+    const row = document.createElement('div');
+    row.className = 'tf-row';
+    row.innerHTML =
+      '<label class="opt"><input type="radio" name="q' + q.id + '" value="V"> <span>Verdadero</span></label>' +
+      '<label class="opt"><input type="radio" name="q' + q.id + '" value="F"> <span>Falso</span></label>';
+    card.appendChild(row);
+  } else if (q.type === 'open') {
+    const ta = document.createElement('textarea');
+    ta.id = 'q' + q.id;
+    ta.placeholder = 'Escribe tu respuesta aquí...';
+    card.appendChild(ta);
+  }
+
+  const fb = document.createElement('div');
+  fb.className = 'feedback-line';
+  fb.id = 'fb' + q.id;
+  fb.style.display = 'none';
+  card.appendChild(fb);
+
+  form.appendChild(card);
+});
+
+let lastResultText = '';
+
+document.getElementById('submitBtn').addEventListener('click', () => {
+  const name = document.getElementById('studentName').value.trim();
+  const hint = document.getElementById('requiredHint');
+  if (!name) { hint.style.display = 'block'; document.getElementById('studentName').focus(); return; }
+  hint.style.display = 'none';
+
+  let correct = 0, objTotal = 0;
+  const lines = [];
+  const course = document.getElementById('studentCourse').value.trim() || '(sin curso)';
+
+  QUESTIONS.forEach((q, idx) => {
+    const card = document.querySelector('.q-card[data-qid="' + q.id + '"]');
+    const fb = document.getElementById('fb' + q.id);
+    fb.style.display = 'block';
+
+    if (q.type === 'mc') {
+      objTotal++;
+      const sel = card.querySelector('input[name="q' + q.id + '"]:checked');
+      const selIdx = sel ? parseInt(sel.value, 10) : -1;
+      const opts = card.querySelectorAll('.opt');
+      opts.forEach((o, oi) => {
+        if (oi === q.correct) o.classList.add('correct');
+        else if (oi === selIdx) o.classList.add('incorrect');
+      });
+      const isCorrect = selIdx === q.correct;
+      if (isCorrect) correct++;
+      fb.className = 'feedback-line ' + (isCorrect ? 'ok' : 'bad');
+      fb.textContent = isCorrect ? '✔ Correcto' : ('✘ Incorrecto — respuesta correcta: ' + q.options[q.correct]);
+      lines.push((idx + 1) + '. [' + (sel ? q.options[selIdx] : 'Sin responder') + '] — ' + (isCorrect ? 'CORRECTO' : 'INCORRECTO (correcta: ' + q.options[q.correct] + ')'));
+    } else if (q.type === 'tf') {
+      objTotal++;
+      const sel = card.querySelector('input[name="q' + q.id + '"]:checked');
+      const selVal = sel ? sel.value : null;
+      const opts = card.querySelectorAll('.opt');
+      opts.forEach((o) => {
+        const inp = o.querySelector('input');
+        if (inp.value === q.correct) o.classList.add('correct');
+        else if (inp.value === selVal) o.classList.add('incorrect');
+      });
+      const isCorrect = selVal === q.correct;
+      if (isCorrect) correct++;
+      fb.className = 'feedback-line ' + (isCorrect ? 'ok' : 'bad');
+      fb.textContent = isCorrect ? '✔ Correcto' : ('✘ Incorrecto — respuesta correcta: ' + (q.correct === 'V' ? 'Verdadero' : 'Falso'));
+      lines.push((idx + 1) + '. [' + (selVal || 'Sin responder') + '] — ' + (isCorrect ? 'CORRECTO' : 'INCORRECTO (correcta: ' + q.correct + ')'));
+    } else if (q.type === 'open') {
+      const val = document.getElementById('q' + q.id).value.trim();
+      fb.className = 'feedback-line review';
+      fb.textContent = '📝 Respuesta registrada para revisión del docente.';
+      lines.push((idx + 1) + '. [Respuesta abierta] ' + (val || '(sin responder)'));
+    }
+  });
+
+  document.getElementById('scoreNum').textContent = correct + '/' + objTotal;
+  document.getElementById('openNote').textContent = 'Las preguntas abiertas no se autocalifican: quedan registradas en la evidencia para que el docente las revise.';
+  document.getElementById('results').classList.add('show');
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('saveBtn').disabled = false;
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const now = new Date();
+  lastResultText =
+    'EVALUACIÓN — ' + EXAM_META.title + '\n' +
+    'Institución Educativa Siglo XXI\n' +
+    'Grado: ' + EXAM_META.grade + (EXAM_META.version ? ' — ' + EXAM_META.version : '') + '\n' +
+    'Estudiante: ' + name + '\n' +
+    'Curso: ' + course + '\n' +
+    'Fecha: ' + now.toLocaleDateString('es-CO') + ' ' + now.toLocaleTimeString('es-CO') + '\n' +
+    'Puntaje objetivo: ' + correct + '/' + objTotal + '\n' +
+    '\n--- DETALLE DE RESPUESTAS ---\n' +
+    lines.join('\n') +
+    '\n\n(Las preguntas abiertas requieren revisión manual del docente.)\n';
+});
+
+document.getElementById('saveBtn').addEventListener('click', async () => {
+  const status = document.getElementById('saveStatus');
+  const name = document.getElementById('studentName').value.trim() || 'estudiante';
+  const safeName = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_');
+  const filename = 'evidencia_' + safeName + '_' + EXAM_META.grade.replace('°','') + '.txt';
+  try {
+    const downloads = await claude.use('downloads');
+    if (!downloads) {
+      status.textContent = 'No se pudo activar el guardado en este visor. Copia el resumen manualmente si lo necesitas.';
+      return;
+    }
+    const res = await downloads.save({ filename, data: lastResultText });
+    if (res) status.textContent = '✅ Evidencia guardada como "' + filename + '".';
+    else status.textContent = 'El guardado no se completó (el estudiante pudo cancelarlo).';
+  } catch (e) {
+    status.textContent = 'No se pudo guardar el archivo automáticamente.';
+  }
+});
+</script>
+</body>
+</html>
