@@ -342,241 +342,212 @@ const TIER_COLOR = {P:'p', H:'h', D:'d', F:'f'};
    weightMult: 1 = usuario registra peso total; 2 = usuario registra UNA mancuerna/lado, la app x2
    technique: pasos técnicos detallados (array de strings)
 */
+/* ── CATÁLOGO DE VIDEOS (centralizado; cada ejercicio referencia una clave estable) ── */
+const VIDEO = {
+  pantorrilla_pie:'18sXFgFD6sI', pantorrilla_sentado:'OORIDeTi0BE', plancha:'ogfuXWgXVsg',
+  bird_dog:'ZdAHe9_HeEw', sentadilla:'dsCuiccYNGs', prensa:'KdT2g0iSdG0', bulgara:'qs-adxsCIrc',
+  ext_cuad:'E_W3ifue_9o', dominadas:'BT3CSQKeEww', remo:'x7vt5CNHGW0', jalon_ancho:'c6SZm7jawwE',
+  face_pull:'zi7waeqXpzw', curl_ez:'zta8JuQZC_A', curl_martillo:'ykNyjrZ6Sfc', farmer:'1uOs1hP3u4A',
+  pmr:'0XL4cZR2Ink', hip_thrust:'KGpt4Hl5T-U', curl_acostado:'nmqG-tIr0hc', curl_pie:'Vz8oOh22mYg',
+  abduccion:'HJLzMM_naPg', press_banca:'0SJy6gPw_Ik', press_militar:'DdITN8U-kFI',
+  press_inclinado:'-zbesyTNztQ', laterales:'t9Cb4hLuGfE', aperturas:'OtW0EYqBczI',
+  triceps_polea:'S1mPrwz8JWI', triceps_nuca:'9Ark9S11uXw', hack:'QTTHfiImBUY', zancadas:'dLUsCdQwMQM',
+  dead_bug:'XkTtXA3-IqU'
+};
+
+/* ── RUTINA MLab 3.0 ──
+   El orden de cada día es EXPLÍCITO: se ejecuta exactamente como aparece en el arreglo.
+   Campos por ejercicio: repMin/repMax (reps o segundos/metros), restSecs, sets, approx (aproximación).
+   Los IDs se conservan de versiones anteriores para no perder historial. */
 const ROUTINE = {
 lunes:[
-  {id:'l1',name:'Sentadilla trasera',level:'P',equipment:'barbell',bilateral:true,weightMult:1,videoId:'dsCuiccYNGs',
-   muscles:'Cuádriceps, glúteo, core',secondary:'Aductores, erectores espinales',sets:3,approx:1,
-   errors:'Valgo de rodilla, perder tensión abdominal, profundidad inconsistente, talones despegados.',
-   technique:['Respira profundo hacia el abdomen (brace) antes de bajar, no hacia el pecho.',
-     'Haz brace: contrae el core como si fueras a recibir un golpe, mantenlo toda la repetición.',
-     'Pies a la anchura de hombros, ligeramente hacia afuera (15-30°).',
-     'Rodillas siguen la dirección de los pies, sin colapsar hacia adentro.',
-     'Desciende hasta que la cadera baje del nivel de la rodilla (profundidad completa).',
-     'Velocidad de bajada: controlada, 2-3 segundos.',
-     'Velocidad de subida: explosiva pero técnica, empujando el piso.',
-     'Exhala en el esfuerzo, al pasar el punto más difícil de la subida.']},
-  {id:'l2',name:'Prensa inclinada',level:'H',equipment:'machine',bilateral:true,weightMult:1,videoId:'KdT2g0iSdG0',
-   muscles:'Cuádriceps, glúteo',secondary:'Isquiotibiales',sets:3,approx:1,
-   errors:'Bloquear rodillas arriba, rango incompleto, pies muy altos o muy bajos.',
-   technique:['Pies a la anchura de hombros, en la zona media de la plataforma.',
-     'Desciende hasta 90° de flexión de rodilla sin despegar la zona lumbar del respaldo.',
-     'No bloquees completamente las rodillas en la extensión — mantén una ligera flexión.',
-     'Controla la fase excéntrica, no dejes caer el peso.']},
-  {id:'l3',name:'Bulgarian Split Squat',level:'H',equipment:'dumbbell',bilateral:false,weightMult:2,videoId:'qs-adxsCIrc',
-   muscles:'Cuádriceps, glúteo (unilateral)',secondary:'Aductores, estabilizadores de cadera',sets:3,approx:1,
-   errors:'Rodilla delantera colapsando hacia adentro, torso demasiado inclinado hacia adelante.',
-   technique:['Pie trasero elevado sobre banco, pie delantero a un paso y medio de distancia.',
-     'Desciende vertical, la rodilla delantera sigue la línea de la punta del pie.',
-     'Torso ligeramente inclinado hacia adelante, core activo.',
-     'El peso se distribuye principalmente en la pierna delantera.']},
-  {id:'l4',name:'Extensión de cuádriceps',level:'D',equipment:'machine',bilateral:true,weightMult:1,videoId:'E_W3ifue_9o',
-   muscles:'Cuádriceps (aislado)',secondary:'—',sets:3,approx:0,
-   errors:'Usar impulso, no pausar en la contracción máxima, rango parcial.',
-   technique:['Espalda contra el respaldo, rodillas alineadas con el eje de la máquina.',
-     'Extiende completamente y pausa 1 segundo apretando el cuádriceps.',
-     'Controla la fase excéntrica, no dejes caer el peso de golpe.']},
-  {id:'l5',name:'Elevación de pantorrilla de pie',level:'D',equipment:'machine',bilateral:true,weightMult:1,videoId:'18sXFgFD6sI',
-   muscles:'Gastrocnemio',secondary:'Sóleo',sets:4,approx:0,
+  {id:'l5',name:'Elevación de pantorrilla de pie',level:'D',equipment:'machine',bilateral:true,weightMult:1,vid:'pantorrilla_pie',
+   muscles:'Gastrocnemio',secondary:'Sóleo',sets:3,repMin:8,repMax:12,restSecs:75,approx:0,
    errors:'Rango parcial, rebotar en la parte baja.',
-   technique:['Rodillas extendidas (ligera flexión), apoyo en la punta del pie.',
-     'Desciende hasta sentir estiramiento completo del gemelo.',
-     'Sube con pausa de 1-2s en la contracción máxima.']},
-  {id:'l6',name:'Elevación de pantorrilla sentado',level:'D',equipment:'machine',bilateral:true,weightMult:1,videoId:'OORIDeTi0BE',
-   muscles:'Sóleo',secondary:'Gastrocnemio',sets:4,approx:0,
-   errors:'Rango incompleto, tempo demasiado rápido.',
-   technique:['Rodillas flexionadas a 90° para aislar el sóleo.',
-     'Tempo lento, foco total en la contracción.',
-     'Pausa arriba y en el estiramiento máximo.']},
-  {id:'l7',name:'Core — Plancha',level:'F',equipment:'bodyweight',bilateral:true,weightMult:1,videoId:'ogfuXWgXVsg',
-   muscles:'Core, estabilidad lumbar',secondary:'Hombros (isométrico)',sets:3,approx:0,unit:'segundos',
-   errors:'Dejar caer la cadera, elevarla en exceso, aguantar la respiración.',
-   technique:['Línea recta de hombros a talones, sin hundir ni elevar la cadera.',
-     'Respira de forma controlada durante todo el tiempo.',
-     'Antebrazos alineados bajo los hombros, mirada al piso.']}
+   technique:['Rodillas extendidas, apoya solo la punta del pie en el borde.','Baja hasta estirar bien el gemelo y sube con pausa de 1-2 s arriba.']},
+  {id:'l7',name:'Plancha abdominal',level:'F',equipment:'bodyweight',bilateral:true,weightMult:1,vid:'plancha',unit:'segundos',
+   muscles:'Core, estabilidad lumbar',secondary:'Hombros (isométrico)',sets:2,repMin:30,repMax:45,restSecs:45,approx:0,
+   errors:'Cadera caída o elevada, respiración retenida.',
+   technique:['Línea recta de hombros a talones, codos bajo los hombros.','Respira de forma continua; si pierdes la forma, termina la serie.']},
+  {id:'l8',name:'Bird Dog',level:'F',equipment:'bodyweight',bilateral:false,weightMult:1,vid:'bird_dog',
+   muscles:'Erectores espinales, core',secondary:'Glúteo',sets:2,repMin:8,repMax:8,restSecs:45,approx:0,
+   errors:'Rotar la cadera, arquear la lumbar, ir demasiado rápido.',
+   technique:['Desde cuadrupedia, extiende brazo y pierna opuestos sin mover la cadera.','Pausa 1 s arriba y vuelve despacio. 8 repeticiones por lado.']},
+  {id:'l1',name:'Sentadilla trasera',level:'P',equipment:'barbell',bilateral:true,weightMult:1,vid:'sentadilla',
+   muscles:'Cuádriceps, glúteo, core',secondary:'Aductores, erectores espinales',sets:3,repMin:6,repMax:8,restSecs:180,approx:1,
+   errors:'Valgo de rodilla, perder tensión abdominal, profundidad inconsistente.',
+   technique:['Haz brace antes de bajar y mantén los pies a la anchura de hombros.','Baja controlado en 2-3 s y sube empujando el piso con las rodillas alineadas.']},
+  {id:'l2',name:'Prensa inclinada',level:'H',equipment:'machine',bilateral:true,weightMult:1,vid:'prensa',
+   muscles:'Cuádriceps, glúteo',secondary:'Isquiotibiales',sets:3,repMin:10,repMax:12,restSecs:120,approx:0,
+   errors:'Bloquear rodillas, rango incompleto.',
+   technique:['Pies a la altura media de la plataforma, espalda apoyada.','Baja hasta unos 90° de rodilla y no bloquees al subir.']},
+  {id:'l3',name:'Sentadilla búlgara',level:'H',equipment:'dumbbell',bilateral:false,weightMult:2,vid:'bulgara',
+   muscles:'Cuádriceps, glúteo (unilateral)',secondary:'Aductores, estabilizadores',sets:2,repMin:8,repMax:10,restSecs:120,approx:0,
+   errors:'Rodilla delantera colapsando, torso muy inclinado.',
+   technique:['Pie trasero sobre el banco, pie delantero a un paso y medio.','Baja vertical con la rodilla sobre la línea del pie y empuja con el talón.']},
+  {id:'l4',name:'Extensión de cuádriceps',level:'D',equipment:'machine',bilateral:true,weightMult:1,vid:'ext_cuad',
+   muscles:'Cuádriceps (aislado)',secondary:'—',sets:2,repMin:12,repMax:15,restSecs:75,approx:0,
+   errors:'Impulso, sin pausa en la contracción.',
+   technique:['Alinea la rodilla con el eje de la máquina.','Pausa 1 s en la contracción máxima y controla la bajada.']}
 ],
 martes:[
-  {id:'m1',name:'Dominadas lastradas',level:'P',equipment:'bodyweight',bilateral:true,weightMult:1,videoId:'BT3CSQKeEww',
-   muscles:'Dorsal, bíceps',secondary:'Romboides, trapecio inferior',sets:3,approx:1,
-   errors:'Kipping (impulso descontrolado), rango parcial, no llegar a dead-hang.',
-   technique:['Inicia siempre desde dead-hang (brazos completamente extendidos).',
-     'Lleva el pecho hacia la barra, no solo la barbilla.',
-     'Controla la fase excéntrica 2 segundos.',
-     'Escápulas activas: deprime los hombros antes de iniciar el jalón.']},
-  {id:'m2',name:'Jalón al pecho agarre ancho',level:'P',equipment:'cable',bilateral:true,weightMult:1,videoId:'c6SZm7jawwE',
-   muscles:'Dorsal ancho',secondary:'Bíceps, romboides',sets:3,approx:1,
-   errors:'Balancear el torso hacia atrás, rango incompleto, tirar con los brazos en vez de la espalda.',
-   technique:['Agarre más ancho que los hombros, pronado.',
-     'Inicia el movimiento llevando los codos hacia abajo y atrás.',
-     'Pecho hacia la barra, controla la fase excéntrica.',
-     'No uses impulso del torso.']},
-  {id:'m3',name:'Jalón al pecho agarre estrecho',level:'H',equipment:'cable',bilateral:true,weightMult:1,videoId:'uYlmWdhUV38',
-   muscles:'Dorsal, bíceps',secondary:'Espalda media',sets:3,approx:1,
-   errors:'Barra detrás de la nuca, rango incompleto.',
-   technique:['Agarre neutro o supino, manos separadas al ancho de hombros.',
-     'Codos cerca del cuerpo durante todo el recorrido.',
-     'Pausa 1s en la contracción máxima.']},
-  {id:'m4',name:'Remo (barra o polea)',level:'H',equipment:'barbell',bilateral:true,weightMult:1,videoId:'x7vt5CNHGW0',
-   muscles:'Espalda media, dorsal',secondary:'Bíceps, deltoides posterior',sets:3,approx:1,
-   errors:'Rebote lumbar, torso demasiado vertical.',
-   technique:['Tronco inclinado a 45°, espalda neutra (no redondeada).',
-     'Lleva la barra o el agarre hacia el abdomen.',
-     'Escápulas activas: retrae al final de cada repetición.',
-     'Usar barra o polea según disponibilidad del gimnasio.']},
-  {id:'m5',name:'Face Pull',level:'D',equipment:'cable',bilateral:true,weightMult:1,videoId:'zi7waeqXpzw',
-   muscles:'Deltoides posterior, rotadores externos',secondary:'Trapecio medio',sets:3,approx:0,
-   errors:'Demasiado peso, perder la rotación externa al final.',
-   technique:['Tira hacia la frente con los codos altos.',
-     'Rota externamente al final del recorrido (manos hacia atrás).',
-     'Esencial para la salud del hombro — no sacrifiques técnica por peso.']},
-  {id:'m6',name:'Curl con barra EZ',level:'D',equipment:'barbell',bilateral:true,weightMult:1,videoId:'zta8JuQZC_A',
-   muscles:'Bíceps braquial',secondary:'Antebrazo',sets:3,approx:0,
-   errors:'Balanceo de cadera, codos desplazados hacia adelante.',
-   technique:['Codos fijos junto al torso durante todo el movimiento.',
-     'Control total en la fase excéntrica.',
-     'La barra EZ reduce la tensión en la muñeca respecto a la barra recta.']},
-  {id:'m7',name:'Curl martillo',level:'D',equipment:'dumbbell',bilateral:true,weightMult:2,videoId:'ykNyjrZ6Sfc',
-   muscles:'Bíceps, braquial anterior',secondary:'Antebrazo',sets:3,approx:0,
-   errors:'Impulso de hombro, balanceo del torso.',
-   technique:['Agarre neutro (palmas enfrentadas) durante todo el movimiento.',
-     'Movimiento estrictamente del codo, sin mover el hombro.']},
-  {id:'m8',name:'Farmer Carry',level:'F',equipment:'kettlebell',bilateral:true,weightMult:2,videoId:'1uOs1hP3u4A',
-   muscles:'Antebrazo, trapecio, core',secondary:'Estabilizadores de hombro',sets:3,approx:0,unit:'metros',
-   errors:'Encorvar la espalda, pasos demasiado largos, perder el agarre antes de tiempo.',
-   technique:['Pecho alto, hombros hacia atrás y abajo.',
-     'Pasos cortos y rápidos, core activo.',
-     'Agarre firme hasta completar la distancia (30-40 metros).']}
+  {id:'m1',name:'Dominadas lastradas',level:'P',equipment:'bodyweight',bilateral:true,weightMult:1,vid:'dominadas',
+   muscles:'Dorsal, bíceps',secondary:'Romboides, trapecio inferior',sets:3,repMin:6,repMax:8,restSecs:180,approx:0,
+   errors:'Kipping, rango parcial.',
+   technique:['Inicia desde dead hang con escápulas deprimidas.','Pecho hacia la barra y bajada controlada de 2 s.']},
+  {id:'m4',name:'Remo sentado en polea',level:'H',equipment:'cable',bilateral:true,weightMult:1,vid:'remo',
+   muscles:'Espalda media, dorsal',secondary:'Bíceps, deltoides posterior',sets:3,repMin:8,repMax:12,restSecs:120,approx:0,
+   errors:'Rebote lumbar, encorvar la espalda.',
+   technique:['Espalda neutra y pecho alto durante todo el recorrido.','Lleva el agarre al abdomen y retrae escápulas al final.']},
+  {id:'m2',name:'Jalón al pecho agarre ancho',level:'P',equipment:'cable',bilateral:true,weightMult:1,vid:'jalon_ancho',
+   muscles:'Dorsal ancho',secondary:'Bíceps, romboides',sets:3,repMin:10,repMax:12,restSecs:120,approx:0,
+   errors:'Balancear el torso, rango incompleto.',
+   technique:['Agarre ancho y pronado, codos hacia abajo y atrás.','Lleva el pecho a la barra sin usar impulso.']},
+  {id:'m9',name:'Pájaros (reverse fly)',level:'D',equipment:'dumbbell',bilateral:true,weightMult:2,
+   muscles:'Deltoides posterior',secondary:'Romboides, trapecio medio',sets:3,repMin:12,repMax:20,restSecs:75,approx:0,
+   errors:'Usar impulso del torso, encoger los hombros.',
+   technique:['Torso casi paralelo al suelo y codos ligeramente flexionados.','Abre los brazos en arco controlado y pausa 1 s arriba.']},
+  {id:'m5',name:'Face Pull',level:'D',equipment:'cable',bilateral:true,weightMult:1,vid:'face_pull',
+   muscles:'Deltoides posterior, rotadores externos',secondary:'Trapecio medio',sets:2,repMin:12,repMax:15,restSecs:75,approx:0,
+   errors:'Demasiado peso, perder la rotación externa.',
+   technique:['Codos altos, tira hacia la frente.','Rota externamente al final y vuelve de forma controlada.']},
+  {id:'m6',name:'Curl con barra EZ',level:'D',equipment:'barbell',bilateral:true,weightMult:1,vid:'curl_ez',
+   muscles:'Bíceps braquial',secondary:'Antebrazo',sets:3,repMin:8,repMax:12,restSecs:75,approx:0,
+   errors:'Balanceo de cadera, codos adelantados.',
+   technique:['Codos fijos junto al torso durante todo el movimiento.','Control total en la bajada.']},
+  {id:'m7',name:'Curl martillo',level:'D',equipment:'dumbbell',bilateral:true,weightMult:2,vid:'curl_martillo',
+   muscles:'Bíceps, braquial anterior',secondary:'Antebrazo',sets:2,repMin:10,repMax:12,restSecs:75,approx:0,
+   errors:'Impulso de hombro.',
+   technique:['Agarre neutro durante todo el recorrido.','Mueve solo el codo.']},
+  {id:'m8',name:'Farmer Carry',level:'F',equipment:'kettlebell',bilateral:true,weightMult:2,vid:'farmer',unit:'metros',
+   muscles:'Antebrazo, trapecio, core',secondary:'Estabilizadores de hombro',sets:2,repMin:30,repMax:40,restSecs:60,approx:0,
+   errors:'Encorvar la espalda, pasos largos.',
+   technique:['Pecho alto, hombros atrás y abajo.','Pasos cortos y firmes hasta completar la distancia.']}
 ],
 miercoles:[
-  {id:'w1',name:'Peso muerto rumano',level:'P',equipment:'barbell',bilateral:true,weightMult:1,videoId:'0XL4cZR2Ink',
-   muscles:'Isquiotibiales, glúteo',secondary:'Lumbar (isométrico), trapecio',sets:3,approx:1,
-   errors:'Redondear la espalda baja, flexionar demasiado la rodilla (se convierte en peso muerto convencional).',
-   technique:['Rodillas con flexión mínima y fija durante todo el movimiento.',
-     'Empuja la cadera hacia atrás, barra pegada a las piernas.',
-     'Espalda neutra — nunca redondeada — desde el inicio hasta el final.',
-     'Desciende hasta sentir el estiramiento máximo de isquiotibiales, sin perder la espalda neutra.',
-     'Extiende la cadera con fuerza en la subida, aprieta el glúteo arriba.']},
-  {id:'w2',name:'Hip Thrust',level:'P',equipment:'barbell',bilateral:true,weightMult:1,videoId:'KGpt4Hl5T-U',
-   muscles:'Glúteo mayor',secondary:'Isquiotibiales',sets:3,approx:1,
-   errors:'Hiperextender la lumbar arriba, rango incompleto, mentón elevado.',
-   technique:['Espalda alta apoyada en un banco, barra sobre la cadera con protección.',
-     'Pausa 1-2 segundos arriba apretando fuerte el glúteo.',
-     'Mentón ligeramente metido durante todo el movimiento.',
-     'No hiperextiendas la zona lumbar en el punto más alto.']},
-  {id:'w3',name:'Curl femoral acostado',level:'H',equipment:'machine',bilateral:true,weightMult:1,videoId:'nmqG-tIr0hc',
-   muscles:'Isquiotibiales',secondary:'Gastrocnemio',sets:3,approx:1,
-   errors:'Levantar la cadera del banco, usar impulso.',
-   technique:['Cadera pegada al banco durante todo el movimiento.',
-     'Excéntrica controlada, no dejes caer el peso.',
-     'Pausa en la contracción máxima.']},
-  {id:'w4',name:'Curl femoral de pie',level:'H',equipment:'machine',bilateral:false,weightMult:1,videoId:'Vz8oOh22mYg',
-   muscles:'Isquiotibiales (unilateral)',secondary:'—',sets:3,approx:1,
-   errors:'Balancear la cadera, usar impulso.',
-   technique:['Trabajo unilateral que corrige desbalances entre piernas.',
-     'Movimiento lento y controlado, sin impulso.']},
-  {id:'w5',name:'Sentadilla sumo',level:'D',equipment:'barbell',bilateral:true,weightMult:1,videoId:'zOBlkYvFUQs',
-   muscles:'Aductores, glúteo, cuádriceps',secondary:'Core',sets:3,approx:1,
-   errors:'Rodillas colapsando hacia adentro, torso excesivamente inclinado.',
-   technique:['Pies más anchos que los hombros, puntas hacia afuera.',
-     'Rodillas siguen la dirección de los pies durante todo el descenso.']},
-  {id:'w6',name:'Abducción de cadera',level:'D',equipment:'cable',bilateral:false,weightMult:2,videoId:'HJLzMM_naPg',
-   muscles:'Glúteo mediano, TFL',secondary:'—',sets:3,approx:0,
-   errors:'Rango parcial, rotación compensatoria del torso.',
-   technique:['Control total del movimiento, sin usar impulso.',
-     'Pausa breve en la contracción máxima.']},
-  {id:'w7',name:'Lumbar — Hiperextensión / Bird-dog',level:'F',equipment:'bodyweight',bilateral:true,weightMult:1,videoId:'ZdAHe9_HeEw',
-   muscles:'Erectores espinales, glúteo',secondary:'Core',sets:3,approx:0,
-   errors:'Hiperextender en exceso, perder el equilibrio en bird-dog.',
-   technique:['Movimiento controlado, sin rebotes ni hiperextensión excesiva.',
-     'En bird-dog: extiende brazo y pierna opuestos manteniendo la cadera nivelada.',
-     'Foundation lumbar — prioriza control sobre carga.']}
+  {id:'w11',name:'Elevación de pantorrilla sentado',level:'D',equipment:'machine',bilateral:true,weightMult:1,vid:'pantorrilla_sentado',
+   muscles:'Sóleo',secondary:'Gastrocnemio',sets:3,repMin:12,repMax:15,restSecs:75,approx:0,
+   errors:'Rango incompleto, tempo rápido.',
+   technique:['Rodillas a 90° para aislar el sóleo.','Pausa en el estiramiento y en la contracción.']},
+  {id:'w8',name:'Bird Dog',level:'F',equipment:'bodyweight',bilateral:false,weightMult:1,vid:'bird_dog',
+   muscles:'Erectores espinales, core',secondary:'Glúteo',sets:2,repMin:8,repMax:8,restSecs:45,approx:0,
+   errors:'Rotar la cadera, arquear la lumbar, ir demasiado rápido.',
+   technique:['Desde cuadrupedia, extiende brazo y pierna opuestos sin mover la cadera.','8 repeticiones por lado, con pausa de 1 s arriba.']},
+  {id:'w1',name:'Peso muerto rumano',level:'P',equipment:'barbell',bilateral:true,weightMult:1,vid:'pmr',
+   muscles:'Isquiotibiales, glúteo',secondary:'Lumbar (isométrico), trapecio',sets:3,repMin:6,repMax:8,restSecs:180,approx:0,
+   errors:'Redondear la espalda, flexionar demasiado la rodilla.',
+   technique:['Cadera hacia atrás con rodillas semi-flexionadas fijas.','Barra pegada a las piernas y espalda neutra en todo el recorrido.']},
+  {id:'w2',name:'Hip Thrust',level:'P',equipment:'barbell',bilateral:true,weightMult:1,vid:'hip_thrust',
+   muscles:'Glúteo mayor',secondary:'Isquiotibiales',sets:3,repMin:8,repMax:12,restSecs:120,approx:0,
+   errors:'Hiperextender la lumbar, mentón elevado.',
+   technique:['Espalda alta en el banco y mentón metido.','Pausa 1-2 s arriba apretando el glúteo.']},
+  {id:'w3',name:'Curl femoral acostado',level:'H',equipment:'machine',bilateral:true,weightMult:1,vid:'curl_acostado',
+   muscles:'Isquiotibiales',secondary:'Gastrocnemio',sets:3,repMin:10,repMax:12,restSecs:75,approx:0,
+   errors:'Levantar la cadera, usar impulso.',
+   technique:['Cadera pegada al banco durante todo el recorrido.','Excéntrica controlada y pausa en la contracción.']},
+  {id:'w4',name:'Curl femoral de pie',level:'H',equipment:'machine',bilateral:false,weightMult:1,vid:'curl_pie',
+   muscles:'Isquiotibiales (unilateral)',secondary:'—',sets:2,repMin:12,repMax:15,restSecs:75,approx:0,
+   errors:'Balancear la cadera.',
+   technique:['Cadera estable y movimiento lento sin impulso.','Trabaja una pierna a la vez.']},
+  {id:'w6',name:'Abducción de cadera',level:'D',equipment:'cable',bilateral:false,weightMult:2,vid:'abduccion',
+   muscles:'Glúteo mediano, TFL',secondary:'—',sets:2,repMin:12,repMax:20,restSecs:60,approx:0,
+   errors:'Rango parcial, rotación del torso.',
+   technique:['Torso estable y movimiento sin impulso.','Pausa breve en la contracción máxima.']},
+  {id:'w9',name:'Hiperextensiones lumbares',level:'F',equipment:'bodyweight',bilateral:true,weightMult:1,
+   muscles:'Erectores espinales, glúteo',secondary:'Isquiotibiales',sets:2,repMin:10,repMax:12,restSecs:45,approx:0,
+   errors:'Hiperextender en exceso, usar impulso.',
+   technique:['Movimiento controlado, sin llegar a hiperextender al final.','Se realiza después del peso muerto, nunca antes.']},
+  {id:'w10',name:'Plancha lateral',level:'F',equipment:'bodyweight',bilateral:false,weightMult:1,unit:'segundos',
+   muscles:'Oblicuos, glúteo medio',secondary:'Hombro',sets:2,repMin:30,repMax:45,restSecs:45,approx:0,
+   errors:'Cadera que cae, hombro hundido.',
+   technique:['Cuerpo en línea recta apoyado en un antebrazo.','Mantén la cadera arriba durante todo el tiempo.']}
 ],
 jueves:[
-  {id:'j1',name:'Press de banca',level:'P',equipment:'barbell',bilateral:true,weightMult:1,videoId:'0SJy6gPw_Ik',
-   muscles:'Pectoral, tríceps, deltoides anterior',secondary:'Serrato anterior',sets:3,approx:1,
-   errors:'Rebotar la barra en el pecho, codos completamente abiertos a 90°.',
-   technique:['Escápulas retraídas y deprimidas contra el banco.',
-     'Codos a 45-60° del torso, no completamente abiertos.',
-     'Toca el pecho con control, sin rebotar.',
-     'Empuja explosivo en la subida, trayectoria ligeramente hacia atrás.']},
-  {id:'j2',name:'Press militar',level:'P',equipment:'barbell',bilateral:true,weightMult:1,videoId:'DdITN8U-kFI',
-   muscles:'Deltoides anterior y medio, tríceps',secondary:'Core, trapecio superior',sets:3,approx:1,
-   errors:'Hiperextender la lumbar, no bloquear completamente arriba.',
-   technique:['Core y glúteos firmes durante todo el movimiento.',
-     'La barra pasa cerca de la cara en su trayectoria.',
-     'Bloqueo completo arriba, la barra queda sobre la línea media del cuerpo.']},
-  {id:'j3',name:'Press inclinado mancuernas',level:'H',equipment:'dumbbell',bilateral:true,weightMult:2,videoId:'-zbesyTNztQ',
-   muscles:'Pectoral superior, tríceps',secondary:'Deltoides anterior',sets:3,approx:1,
+  {id:'j1',name:'Press de banca',level:'P',equipment:'barbell',bilateral:true,weightMult:1,vid:'press_banca',
+   muscles:'Pectoral, tríceps, deltoides anterior',secondary:'Serrato anterior',sets:3,repMin:6,repMax:8,restSecs:180,approx:0,
+   errors:'Rebotar la barra en el pecho, codos abiertos a 90°.',
+   technique:['Escápulas retraídas y deprimidas contra el banco.','Codos a 45-60° y toca el pecho con control.']},
+  {id:'j2',name:'Press militar con mancuernas',level:'P',equipment:'dumbbell',bilateral:true,weightMult:2,vid:'press_militar',
+   muscles:'Deltoides anterior y medio, tríceps',secondary:'Core, trapecio superior',sets:3,repMin:6,repMax:10,restSecs:180,approx:0,
+   errors:'Hiperextender la lumbar, no completar el bloqueo arriba.',
+   technique:['Core y glúteos firmes durante todo el movimiento.','Empuja arriba sin hiperextender y baja de forma controlada.']},
+  {id:'j3',name:'Press inclinado',level:'H',equipment:'dumbbell',bilateral:true,weightMult:2,vid:'press_inclinado',
+   muscles:'Pectoral superior, tríceps',secondary:'Deltoides anterior',sets:3,repMin:8,repMax:12,restSecs:120,approx:0,
    errors:'Arco lumbar excesivo, rango parcial.',
-   technique:['Inclinación del banco entre 30-45°.',
-     'Controla el descenso hasta sentir estiramiento del pectoral.']},
-  {id:'j4',name:'Aperturas en polea',level:'D',equipment:'cable',bilateral:true,weightMult:2,videoId:'OtW0EYqBczI',
-   muscles:'Pectoral (aislado)',secondary:'—',sets:3,approx:0,
-   errors:'Codos completamente rígidos o demasiado flexionados, perder la trayectoria del arco.',
-   technique:['Ligera flexión de codo fija durante todo el movimiento.',
-     'Controla el descenso hasta sentir estiramiento máximo del pectoral.']},
-  {id:'j5',name:'Tríceps en polea',level:'D',equipment:'cable',bilateral:true,weightMult:1,videoId:'S1mPrwz8JWI',
-   muscles:'Tríceps (cabeza lateral)',secondary:'—',sets:3,approx:0,
-   errors:'Usar impulso de hombro, codos separándose del torso.',
-   technique:['Codos pegados al torso durante todo el recorrido.',
-     'Pausa en extensión completa.']},
-  {id:'j7',name:'Tríceps tras nuca',level:'D',equipment:'dumbbell',bilateral:true,weightMult:1,videoId:'9Ark9S11uXw',
-   muscles:'Tríceps (cabeza larga)',secondary:'Deltoides posterior (estabilización)',sets:3,approx:0,
-   errors:'Codos abriéndose hacia los lados, arco lumbar excesivo, rango parcial.',
-   technique:['Sujeta una mancuerna con ambas manos por detrás de la cabeza, codos apuntando al techo.',
-     'Codos fijos y cercanos a las orejas durante todo el movimiento — no los abras hacia los lados.',
-     'Desciende controlado hasta sentir el estiramiento completo de la cabeza larga del tríceps.',
-     'Extiende completamente los brazos arriba sin bloquear en exceso ni arquear la zona lumbar.']},
-  {id:'j6',name:'Escápulas — Face Pull con banda',level:'F',equipment:'bodyweight',bilateral:true,weightMult:1,videoId:'zi7waeqXpzw',
-   muscles:'Movilidad escapular, deltoides posterior',secondary:'Manguito rotador',sets:3,approx:0,
-   errors:'Usar demasiada resistencia, perder el control de la rotación.',
-   technique:['Foundation de movilidad escapular — prioriza rango sobre resistencia.',
-     'Retrae y rota escápulas de forma consciente y controlada.']}
+   technique:['Banco a 30-45° de inclinación.','Controla el descenso hasta sentir el estiramiento del pectoral.']},
+  {id:'v4',name:'Elevaciones laterales',level:'H',equipment:'dumbbell',bilateral:true,weightMult:2,vid:'laterales',
+   muscles:'Deltoides medio',secondary:'—',sets:4,repMin:12,repMax:20,restSecs:75,approx:0,
+   errors:'Impulso, subir por encima de la altura del hombro.',
+   technique:['Ligera inclinación hacia adelante y codos semi-flexionados.','Sube hasta la altura del hombro y controla la bajada.']},
+  {id:'j4',name:'Aperturas en polea',level:'D',equipment:'cable',bilateral:true,weightMult:2,vid:'aperturas',
+   muscles:'Pectoral (aislado)',secondary:'—',sets:2,repMin:12,repMax:15,restSecs:75,approx:0,
+   errors:'Codos rígidos, perder la trayectoria del arco.',
+   technique:['Ligera flexión de codo fija durante todo el movimiento.','Controla el descenso hasta sentir el estiramiento máximo.']},
+  {id:'j5',name:'Extensión de tríceps en polea',level:'D',equipment:'cable',bilateral:true,weightMult:1,vid:'triceps_polea',
+   muscles:'Tríceps',secondary:'—',sets:3,repMin:10,repMax:12,restSecs:60,approx:0,
+   errors:'Impulso de hombro, codos separándose del torso.',
+   technique:['Codos pegados al torso durante todo el recorrido.','Pausa en la extensión completa.']},
+  {id:'j7',name:'Extensión de tríceps sobre la cabeza',level:'D',equipment:'dumbbell',bilateral:true,weightMult:1,vid:'triceps_nuca',
+   muscles:'Tríceps (cabeza larga)',secondary:'Deltoides posterior (estabilización)',sets:2,repMin:12,repMax:15,restSecs:75,approx:0,
+   errors:'Codos abriéndose a los lados, arco lumbar excesivo.',
+   technique:['Codos fijos cerca de las orejas durante todo el movimiento.','Baja hasta estirar bien la cabeza larga y extiende sin arquear la lumbar.']}
 ],
 viernes:[
-  {id:'v1',name:'Hack Squat / Sentadilla frontal',level:'P',equipment:'machine',bilateral:true,weightMult:1,videoId:'QTTHfiImBUY',
-   muscles:'Cuádriceps, core',secondary:'Glúteo',sets:3,approx:1,
+  {id:'v7',name:'Elevación de pantorrilla de pie',level:'D',equipment:'machine',bilateral:true,weightMult:1,vid:'pantorrilla_pie',
+   muscles:'Gastrocnemio',secondary:'Sóleo',sets:3,repMin:10,repMax:12,restSecs:75,approx:0,
+   errors:'Rango parcial, rebotar.',
+   technique:['Pausa en el estiramiento y en la contracción.','Tempo controlado en cada repetición.']},
+  {id:'v10',name:'Elevación de pantorrilla sentado',level:'D',equipment:'machine',bilateral:true,weightMult:1,vid:'pantorrilla_sentado',
+   muscles:'Sóleo',secondary:'Gastrocnemio',sets:3,repMin:12,repMax:15,restSecs:75,approx:0,
+   errors:'Rango incompleto, tempo rápido.',
+   technique:['Rodillas a 90° para aislar el sóleo.','Pausa en el estiramiento y en la contracción.']},
+  {id:'v1',name:'Hack Squat',level:'P',equipment:'machine',bilateral:true,weightMult:1,vid:'hack',
+   muscles:'Cuádriceps, core',secondary:'Glúteo',sets:3,repMin:6,repMax:10,restSecs:180,approx:0,
    errors:'Perder la posición del torso, rodillas colapsando hacia adentro.',
-   technique:['Codos altos (frontal) o espalda firme contra el respaldo (hack).',
-     'Desciende controlado, torso lo más vertical posible.']},
-  {id:'v3',name:'Zancadas',level:'H',equipment:'dumbbell',bilateral:false,weightMult:2,videoId:'dLUsCdQwMQM',
-   muscles:'Glúteo, cuádriceps (unilateral)',secondary:'Core, estabilizadores de cadera',sets:3,approx:1,
+   technique:['Espalda firme contra el respaldo y pies a la altura media.','Desciende controlado manteniendo el torso estable.']},
+  {id:'v6',name:'Curl femoral acostado',level:'D',equipment:'machine',bilateral:true,weightMult:1,vid:'curl_acostado',
+   muscles:'Isquiotibiales',secondary:'Gastrocnemio',sets:3,repMin:10,repMax:12,restSecs:75,approx:0,
+   errors:'Levantar la cadera, usar impulso.',
+   technique:['Cadera pegada al banco durante todo el recorrido.','Excéntrica controlada y pausa en la contracción.']},
+  {id:'v3',name:'Zancadas',level:'H',equipment:'dumbbell',bilateral:false,weightMult:2,vid:'zancadas',
+   muscles:'Glúteo, cuádriceps (unilateral)',secondary:'Core, estabilizadores de cadera',sets:2,repMin:10,repMax:10,restSecs:120,approx:0,
    errors:'Rodilla delantera en valgo, torso inclinado hacia adelante.',
-   technique:['Torso erguido durante todo el movimiento.',
-     'Descenso vertical, rodilla delantera sigue la línea de la punta del pie.']},
-  {id:'v4',name:'Elevaciones laterales',level:'H',equipment:'dumbbell',bilateral:true,weightMult:2,videoId:'t9Cb4hLuGfE',
-   muscles:'Deltoides medio',secondary:'—',sets:4,approx:0,
-   errors:'Usar impulso, levantar por encima de la altura del hombro con rotación interna excesiva.',
-   technique:['Ligera inclinación hacia adelante, codos semi-flexionados.',
-     'Sube hasta la altura del hombro, controla la bajada.']},
-  {id:'v5',name:'Extensión de cuádriceps',level:'D',equipment:'machine',bilateral:true,weightMult:1,videoId:'E_W3ifue_9o',
-   muscles:'Cuádriceps',secondary:'—',sets:3,approx:0,
+   technique:['Torso erguido durante todo el movimiento.','Descenso vertical con la rodilla sobre la línea del pie. 10 por pierna.']},
+  {id:'v9',name:'Step Up',level:'H',equipment:'dumbbell',bilateral:false,weightMult:2,
+   muscles:'Cuádriceps, glúteo (unilateral)',secondary:'Isquiotibiales, estabilizadores de cadera',sets:3,repMin:8,repMax:10,restSecs:120,approx:0,
+   errors:'Impulsarse con la pierna trasera, rodilla delantera en valgo, torso excesivamente inclinado.',
+   technique:['Sube apoyando todo el pie de la pierna activa; la pierna trasera solo acompaña.','Empuja con el talón de la pierna de arriba y baja de forma controlada en 2-3 s.']},
+  {id:'v5',name:'Extensión de cuádriceps',level:'D',equipment:'machine',bilateral:true,weightMult:1,vid:'ext_cuad',
+   muscles:'Cuádriceps',secondary:'—',sets:2,repMin:12,repMax:15,restSecs:75,approx:0,
    errors:'Impulso, rango parcial.',
-   technique:['Pausa 1s en la contracción máxima.',
-     'Volumen de cierre de semana para cuádriceps.']},
-  {id:'v6',name:'Curl femoral',level:'D',equipment:'machine',bilateral:true,weightMult:1,videoId:'nmqG-tIr0hc',
-   muscles:'Isquiotibiales',secondary:'—',sets:3,approx:0,
-   errors:'Levantar la cadera.',
-   technique:['Control excéntrico total.',
-     'Cierre de volumen semanal de isquiotibiales.']},
-  {id:'v7',name:'Pantorrillas',level:'D',equipment:'machine',bilateral:true,weightMult:1,videoId:'18sXFgFD6sI',
-   muscles:'Gastrocnemio/Sóleo',secondary:'—',sets:3,approx:0,
-   errors:'Rango parcial.',
-   technique:['Pausa arriba y abajo en cada repetición.']},
-  {id:'v8',name:'Core — Rueda abdominal / Dead bug',level:'F',equipment:'bodyweight',bilateral:true,weightMult:1,videoId:'XkTtXA3-IqU',
-   muscles:'Core completo',secondary:'Hombros (estabilidad)',sets:3,approx:0,
-   errors:'Hiperextender la lumbar, perder tensión abdominal.',
-   technique:['Mantén el core firme durante todo el rango de movimiento.',
-     'Evita que la zona lumbar se despegue del piso (en dead bug).',
-     'Cierre de semana — Foundation core.']}
-]};
+   technique:['Pausa 1 s en la contracción máxima.','Controla la bajada en cada repetición.']}
+]
+};
 
-const DAYS = [
-  {id:'lunes',    name:'Lunes',      focus:'Cuádriceps + Pantorrillas + Core',          objective:'Producción de fuerza en rodilla e hipertrofia del cuádriceps.', foundation:'Core',              icon:'🦵'},
-  {id:'martes',   name:'Martes',     focus:'Espalda + Bíceps + Agarre',                objective:'Anchura y grosor de espalda.',                                 foundation:'Grip',               icon:'💪'},
-  {id:'miercoles',name:'Miércoles', focus:'Femorales + Glúteos + Lumbar',             objective:'Cadena posterior.',                                            foundation:'Lumbar',             icon:'🍑'},
-  {id:'jueves',   name:'Jueves',     focus:'Pecho + Hombros + Tríceps',                objective:'Empuje.',                                                      foundation:'Movilidad escapular',icon:'🏋️'},
-  {id:'viernes',  name:'Viernes',    focus:'Pierna completa + Hombros + Pantorrillas + Core', objective:'Piernas completas y especialización de hombros.',       foundation:'Core',                icon:'🔥'},
+/* ── EJERCICIOS RETIRADOS DE LA RUTINA ──
+   Se conservan para que su historial siga visible en Progresión, Estadísticas e Informes. */
+const LEGACY_EXERCISES = [
+  {id:'l6',name:'Elevación de pantorrilla sentado (Lunes, retirado)',level:'D',equipment:'machine',bilateral:true,weightMult:1,vid:'pantorrilla_sentado',sets:3,repMin:12,repMax:15,restSecs:75,approx:0,muscles:'Sóleo',secondary:'—',errors:'',technique:[],retired:true},
+  {id:'m3',name:'Jalón al pecho agarre estrecho (retirado)',level:'H',equipment:'cable',bilateral:true,weightMult:1,sets:3,repMin:10,repMax:12,restSecs:90,approx:0,muscles:'Dorsal, bíceps',secondary:'—',errors:'',technique:[],retired:true},
+  {id:'w5',name:'Sentadilla sumo (retirada)',level:'D',equipment:'barbell',bilateral:true,weightMult:1,sets:3,repMin:8,repMax:12,restSecs:90,approx:0,muscles:'Aductores, glúteo',secondary:'—',errors:'',technique:[],retired:true},
+  {id:'w7',name:'Lumbar — Hiperextensión / Bird-dog (retirado)',level:'F',equipment:'bodyweight',bilateral:true,weightMult:1,sets:3,repMin:8,repMax:12,restSecs:45,approx:0,muscles:'Erectores espinales',secondary:'—',errors:'',technique:[],retired:true},
+  {id:'j6',name:'Escápulas — Face Pull con banda (retirado)',level:'F',equipment:'bodyweight',bilateral:true,weightMult:1,sets:3,repMin:12,repMax:15,restSecs:45,approx:0,muscles:'Movilidad escapular',secondary:'—',errors:'',technique:[],retired:true},
+  {id:'v2',name:'Press militar (especialización, retirado)',level:'P',equipment:'barbell',bilateral:true,weightMult:1,sets:3,repMin:6,repMax:10,restSecs:180,approx:0,muscles:'Deltoides, tríceps',secondary:'—',errors:'',technique:[],retired:true},
+  {id:'v8',name:'Core — Rueda abdominal / Dead bug (retirado)',level:'F',equipment:'bodyweight',bilateral:true,weightMult:1,vid:'dead_bug',sets:3,repMin:8,repMax:12,restSecs:45,approx:0,muscles:'Core completo',secondary:'—',errors:'',technique:[],retired:true}
 ];
+
+/* ── DÍAS (MLab 3.0) ── */
+const DAYS = [
+  {id:'lunes',    name:'Lunes',     focus:'Cuádriceps + Pantorrillas + Core',              objective:'Fuerza y hipertrofia de cuádriceps, con pantorrillas y core.', foundation:'Core',                     icon:'🦵'},
+  {id:'martes',   name:'Martes',    focus:'Espalda + Bíceps + Deltoides posteriores',      objective:'Anchura y grosor de espalda, brazos y deltoides posterior.',   foundation:'Agarre (Farmer Carry)',   icon:'💪'},
+  {id:'miercoles',name:'Miércoles', focus:'Femorales + Glúteos + Pantorrillas + Lumbar',   objective:'Cadena posterior y control lumbar.',                            foundation:'Lumbar',                  icon:'🍑'},
+  {id:'jueves',   name:'Jueves',    focus:'Pecho + Hombros + Tríceps',                     objective:'Empuje y hombros.',                                              foundation:'Movilidad escapular',     icon:'🏋️'},
+  {id:'viernes',  name:'Viernes',   focus:'Pierna completa + Pantorrillas',                objective:'Piernas completas, sin hombros.',                               foundation:'Pantorrillas (tobillos)', icon:'🔥'},
+];
+
+/* Asigna el video del catálogo a cada ejercicio (un único lugar donde vive la relación) */
+DAYS.forEach(d=>ROUTINE[d.id].forEach(e=>{ if(e.vid && VIDEO[e.vid]) e.videoId = VIDEO[e.vid]; }));
+LEGACY_EXERCISES.forEach(e=>{ if(e.vid && VIDEO[e.vid]) e.videoId = VIDEO[e.vid]; });
 
 const GOALS_DEFAULT = [
   {id:'g1',name:'Sentadilla',          target:'120 kg × 8', targetW:120,targetR:8,currentW:0,currentR:0},
@@ -618,7 +589,7 @@ let DATA;
 
 function defaultData(){
   return {
-    _version: 4,
+    _version: 5,
     profile: {name:'Atleta MLab', bodyweight:0, weeklyGoal:'Cumplir las 5 sesiones de la semana', soundEnabled:true, vibrationEnabled:true, autoAdvance:true},
     dp: {}, sessions: {}, prs: {},
     completions: [], goals: JSON.parse(JSON.stringify(GOALS_DEFAULT)), recovery: {},
@@ -629,7 +600,8 @@ function defaultData(){
 
 /** Migrate v1/v2/v3 → v4. S/A/B/C mapped to P/H/D/F. */
 function migrateIfNeeded(raw){
-  if(raw._version === 4) return {migrated:false};
+  if(raw._version === 5) return {migrated:false};
+  if(raw._version === 4){ const d=JSON.parse(JSON.stringify(raw)); d._version=5; return {migrated:true, data:d}; }
   const v4 = defaultData();
   v4.profile = Object.assign(v4.profile, raw.profile||{});
   v4.completions = raw.completions || [];
@@ -669,7 +641,7 @@ function migrateIfNeeded(raw){
         const vol = calcSessionVolume(wSets, ex.weightMult||1);
         v4.sessions[date].exercises[l.exerciseId] = {
           exName: l.exName||'', level: ex.level||'D', equipment: ex.equipment||'barbell',
-          bilateral: ex.bilateral!==false, weightMult: ex.weightMult||1, restSecs: TIER_REST[ex.level]||75,
+          bilateral: ex.bilateral!==false, weightMult: ex.weightMult||1, restSecs: ex.restSecs||75,
           warmupSets:[], workingSets:wSets, totalVolume:vol,
           e1rm: wSets.length?Math.max(...wSets.map(s=>calcE1RM(s.weight,s.reps))):0,
           pain:l.pain||0, energy:l.energy||3, notes:l.notes||'', dp:{}
@@ -689,7 +661,7 @@ function migrateIfNeeded(raw){
   Object.values(v4.sessions).forEach(sess=>{
     Object.entries(sess.exercises).forEach(([exId,ex])=> updatePR(exId, ex, v4));
   });
-  v4._version = 4;
+  v4._version = 5;
   return {migrated:true, data:v4};
 }
 
@@ -698,7 +670,8 @@ function load(){
     const raw = localStorage.getItem(STORAGE_KEY);
     if(!raw){ DATA = defaultData(); return; }
     const parsed = JSON.parse(raw);
-    if(parsed._version !== 4){
+    if(parsed._version !== 5){
+      backupRaw(raw); // copia de seguridad antes de cualquier migración
       const result = migrateIfNeeded(parsed);
       if(result.migrated){ DATA = result.data; save(); document.getElementById('migrationBanner').style.display='block'; return; }
     }
@@ -743,7 +716,7 @@ function updateDP(exId, ex, workingSets){
   const dp=getDP(exId);
   const maxW=Math.max(...workingSets.map(s=>s.weight||0), dp.currentWeight||0);
   dp.currentWeight=maxW; dp.lastSessionDate=todayStr();
-  const range = TIER_REPRANGE[ex.level]||[8,12];
+  const range = repRangeOf(ex);
   // Completa si todas las series efectivas llegan al máximo del rango CON RIR 1-2
   const allTop = workingSets.length>0 && workingSets.every(s=>(s.reps||0)>=range[1] && (s.rir??2)<=2 && (s.rir??2)>=1);
   dp.completedRange=allTop; dp.readyToIncrease=allTop;
@@ -756,11 +729,28 @@ function todayStr(d){ d=d||new Date(); return d.toISOString().slice(0,10); }
 function nowTime(){ const n=new Date(); return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'); }
 function weekdayIdToday(){ return {0:null,1:'lunes',2:'martes',3:'miercoles',4:'jueves',5:'viernes',6:null}[new Date().getDay()]; }
 function allExercises(){ let a=[]; DAYS.forEach(d=>a=a.concat(ROUTINE[d.id].map(e=>({...e,dayId:d.id,dayName:d.name})))); return a; }
-function exerciseById(id){ return allExercises().find(e=>e.id===id); }
+function exerciseById(id){ return allExercises().find(e=>e.id===id) || LEGACY_EXERCISES.find(e=>e.id===id); }
+function repRangeOf(e){ return [e.repMin||8, e.repMax||12]; }
+function unitWord(e){ return e.unit==='segundos'?'seg':e.unit==='metros'?'m':'reps'; }
+function unitInput(e){ return e.unit==='segundos'?'Seg':e.unit==='metros'?'Metros':'Reps'; }
+/* Respaldo local (antes de migrar o importar). Idempotente: no sobrescribe si ya existe. */
+function backupRaw(raw){
+  try{ if(raw) localStorage.setItem('mlab_v4_backup_'+Date.now(), raw); }catch(e){ /* sin espacio: se continúa */ }
+}
+/* Validación de respaldos antes de sobrescribir el almacenamiento */
+function isValidBackup(o){
+  if(!o || typeof o!=='object' || Array.isArray(o)) return false;
+  if(o.sessions!==undefined && (typeof o.sessions!=='object' || Array.isArray(o.sessions))) return false;
+  if(o.profile!==undefined && (typeof o.profile!=='object' || Array.isArray(o.profile))) return false;
+  if(o.completions!==undefined && !Array.isArray(o.completions)) return false;
+  if(o.sessions===undefined && o.logs===undefined && o._version===undefined) return false;
+  return true;
+}
 function motivQuote(){ return MOTIVATIONAL[new Date().getDate()%MOTIVATIONAL.length]; }
 function getTodaySession(dayId){ const date=todayStr(); if(!DATA.sessions[date]) DATA.sessions[date]={dayId,startTime:nowTime(),endTime:'',exercises:{}}; return DATA.sessions[date]; }
 function getExerciseHistory(exId){ return Object.entries(DATA.sessions).sort((a,b)=>b[0].localeCompare(a[0])).map(([date,s])=>({date,data:s.exercises[exId]})).filter(x=>x.data); }
-function sortByTier(exs){ return [...exs].sort((a,b)=>TIER_ORDER.indexOf(a.level)-TIER_ORDER.indexOf(b.level)); }
+/* MLab 3.0: el orden es explícito (orden del arreglo de cada día). P/H/D/F solo es información. */
+function sortByTier(exs){ return [...exs]; }
 
 /* ─── SESSION TIMER ─── */
 let sessionStartMs=null, sessionTimerInterval=null;
@@ -970,23 +960,18 @@ function renderDayContent(dayId, isToday){
     </div>
   </div>`;
 
-  let lastTier=null;
-  exsSorted.forEach(e=>{
-    if(e.level!==lastTier){
-      html += `<div class="tier-divider"><div class="tline"></div><div class="ttag ${TIER_COLOR[e.level]}">${e.level} — ${TIER_LABEL[e.level]}</div><div class="tline"></div></div>`;
-      lastTier=e.level;
-    }
-    html += renderExCard(e, dayId);
+  exsSorted.forEach((e,idx)=>{
+    html += renderExCard(e, dayId, idx+1);
   });
   return html;
 }
 
-function renderExCard(e, dayId){
+function renderExCard(e, dayId, num){
   const dp=getDP(e.id);
   const todaySess=DATA.sessions[todayStr()];
   const alreadySaved = todaySess && todaySess.exercises[e.id];
-  const range = TIER_REPRANGE[e.level];
-  const restSecs = TIER_REST[e.level];
+  const range = repRangeOf(e);
+  const restSecs = e.restSecs;
   const equipIcon={barbell:'🏋️',dumbbell:'💪',machine:'⚙️',cable:'〰️',bodyweight:'🧘',kettlebell:'🫙'};
 
   let dpBadge='';
@@ -1007,7 +992,7 @@ function renderExCard(e, dayId){
   <div class="exercise level-${e.level}" id="ex-${e.id}">
     <div class="ex-head" onclick="toggleEx('${e.id}')">
       <div>
-        <div class="name">${e.name}${savedBadge} <span class="badge ${TIER_COLOR[e.level]}">${e.level}</span></div>
+        <div class="name">${num?num+'. ':''}${e.name}${savedBadge} <span class="badge ${TIER_COLOR[e.level]}">${e.level}</span></div>
         <div class="ex-meta">
           <span>${e.muscles}</span><span>${e.sets}×${range[0]}-${range[1]}</span>
           <span>Descanso ${restSecs}s</span><span>${e.equipment}</span>
@@ -1036,12 +1021,12 @@ function renderExCard(e, dayId){
           <button class="set-timer-btn" title="Descansar después de esta serie" onclick="startRestTimer(60,'${e.name.replace(/'/g,"\'")} · aprox. ${i+1}')">⏱</button>
         </div>`).join('')}`:''}
 
-      <div class="set-section-label" style="margin-top:${e.approx>0?'14px':'2px'};">Series efectivas · Rango ${range[0]}-${range[1]} reps · RIR objetivo 1-2 · Descanso ${e.level==='P'?'obligatorio ':''}${restSecs}s (${Math.floor(restSecs/60)}:${String(restSecs%60).padStart(2,'0')} min)</div>
+      <div class="set-section-label" style="margin-top:${e.approx>0?'14px':'2px'};">Series efectivas · Rango ${range[0]}-${range[1]} ${unitWord(e)} · RIR objetivo 1-2 · Descanso ${e.level==='P'?'obligatorio ':''}${restSecs}s (${Math.floor(restSecs/60)}:${String(restSecs%60).padStart(2,'0')} min)</div>
       ${Array.from({length:e.sets}).map((_,i)=>`
         <div class="set-row">
           <span class="set-num">Efectiva ${i+1}</span>
           <input type="number" step="0.5" id="ww-${e.id}-${i}" placeholder="Peso kg" style="max-width:110px;" value="${dp.currentWeight||''}">
-          <input type="number" id="wr-${e.id}-${i}" placeholder="Reps" style="max-width:72px;">
+          <input type="number" id="wr-${e.id}-${i}" placeholder="${unitInput(e)}" style="max-width:72px;">
           <input type="number" id="ri-${e.id}-${i}" placeholder="RIR" class="rir-input" style="max-width:60px;" value="2">
           <button class="set-timer-btn" title="Descansar ${restSecs}s después de esta serie" onclick="startRestTimer(${restSecs},'${e.name.replace(/'/g,"\'")} · serie ${i+1}/${e.sets}')">⏱</button>
         </div>`).join('')}
@@ -1142,7 +1127,7 @@ function logExercise(exId, dayId){
   const sess=getTodaySession(dayId || DAYS.find(d=>ROUTINE[d.id].some(x=>x.id===exId))?.id || '');
   sess.exercises[exId]={
     exName:e.name, level:e.level, equipment:e.equipment, bilateral:e.bilateral, weightMult:e.weightMult,
-    restSecs: TIER_REST[e.level], warmupSets, workingSets, totalVolume, e1rm:bestE1rm,
+    restSecs: e.restSecs, warmupSets, workingSets, totalVolume, e1rm:bestE1rm,
     pain, energy, notes, dp:{}
   };
   const dp=updateDP(exId, e, workingSets);
@@ -1154,12 +1139,12 @@ function logExercise(exId, dayId){
     if(dp.readyToIncrease){
       alertBox.innerHTML=`<div class="progress-alert">✔ Puedes aumentar el peso en la siguiente sesión — próximo: <b>${dp.nextWeight} kg</b></div>`;
     } else {
-      const range=TIER_REPRANGE[e.level];
+      const range=repRangeOf(e);
       const done=workingSets.filter(s=>s.reps>=range[1]).length;
       alertBox.innerHTML=`<div class="warn-alert">${done}/${e.sets} series en el máximo del rango (${range[1]} reps). Volumen: <b>${totalVolume.toLocaleString('es-CO')} kg</b> · e1RM: <b>${bestE1rm} kg</b></div>`;
     }
   }
-  startRestTimer(TIER_REST[e.level], e.name);
+  startRestTimer(e.restSecs, e.name);
   save();
   toast(`✓ ${e.name} — Vol: ${totalVolume.toLocaleString('es-CO')} kg · e1RM: ${bestE1rm} kg`);
   document.getElementById('ex-'+exId).classList.remove('open');
@@ -1197,8 +1182,8 @@ function renderTrainEx(){
   const exs=sortByTier(ROUTINE[trainDayId]);
   const e=exs[trainExIdx];
   const dp=getDP(e.id);
-  const range=TIER_REPRANGE[e.level];
-  const restSecs=TIER_REST[e.level];
+  const range=repRangeOf(e);
+  const restSecs=e.restSecs;
   const pct=((trainExIdx+1)/exs.length*100).toFixed(0);
   document.getElementById('trainProg').style.width=pct+'%';
   document.getElementById('trainPrevBtn').disabled=trainExIdx===0;
@@ -1217,7 +1202,7 @@ function renderTrainEx(){
     <span class="badge">${e.muscles}</span>
     <span class="badge gray">${e.equipment} · ${e.bilateral?'bilateral':'unilateral'}</span>
   </div>
-  <div class="train-ex-name">${e.name}</div>
+  <div class="train-ex-name">${trainExIdx+1}. ${e.name}</div>
   <p style="color:var(--text3);font-size:.78rem;margin-bottom:4px;" class="mono">${e.sets}×${range[0]}-${range[1]} · RIR 1-2 · Descanso ${restSecs}s</p>
   ${dp.currentWeight>0?`<p style="color:var(--text2);font-size:.82rem;margin-bottom:4px;">Peso actual: <b>${dp.currentWeight} kg</b>${dp.readyToIncrease?' → <span style="color:var(--f-color)">sube a '+dp.nextWeight+' kg</span>':''}</p>`:''}
   ${volHint}
@@ -1237,7 +1222,7 @@ function renderTrainEx(){
   <div class="train-set-row" id="tset-${e.id}-w${i}">
     <div class="ts-label">Efectiva ${i+1}</div>
     <input type="number" step="0.5" placeholder="Peso" id="tww-${e.id}-${i}" value="${dp.currentWeight||''}" style="max-width:90px;">
-    <input type="number" placeholder="Reps" id="twr-${e.id}-${i}" style="max-width:66px;">
+    <input type="number" placeholder="${unitInput(e)}" id="twr-${e.id}-${i}" style="max-width:66px;">
     <input type="number" placeholder="RIR" id="tri-${e.id}-${i}" value="2" style="max-width:54px;">
     <button class="set-timer-btn" title="Descansar ${restSecs}s" onclick="startRestTimer(${restSecs},'${e.name.replace(/'/g,"\'")} · serie ${i+1}/${e.sets}')">⏱</button>
     <button class="done-btn" onclick="markTrainSet('${e.id}','w${i}')">✓</button>
@@ -1271,7 +1256,7 @@ function saveTrainEx(exId, dayId){
   const bestE1rm=Math.max(...workingSets.map(s=>calcE1RM(s.weight,s.reps)));
   const sess=getTodaySession(dayId);
   sess.exercises[exId]={exName:e.name,level:e.level,equipment:e.equipment,bilateral:e.bilateral,weightMult:e.weightMult,
-    restSecs:TIER_REST[e.level],warmupSets,workingSets,totalVolume,e1rm:bestE1rm,pain:0,energy:3,notes:'',dp:{}};
+    restSecs:e.restSecs,warmupSets,workingSets,totalVolume,e1rm:bestE1rm,pain:0,energy:3,notes:'',dp:{}};
   const dp=updateDP(exId,e,workingSets);
   sess.exercises[exId].dp={readyToIncrease:dp.readyToIncrease,completedRange:dp.completedRange,nextWeight:dp.nextWeight};
   updatePR(exId,sess.exercises[exId]);
@@ -1287,7 +1272,7 @@ function saveTrainEx(exId, dayId){
   const exs=sortByTier(ROUTINE[trainDayId]);
   const isLast = trainExIdx===exs.length-1;
   const nextName = isLast ? null : exs[trainExIdx+1].name;
-  startRestTimer(TIER_REST[e.level], e.name, nextName, ()=>{
+  startRestTimer(e.restSecs, e.name, nextName, ()=>{
     if(isLast){ markDayComplete(); exitTrainMode(); }
     else { trainNav(1); }
   });
@@ -1330,7 +1315,7 @@ function viewFoundation(){
 
 /* ─── PROGRESIÓN (con e1RM) ─── */
 function viewProgresion(){
-  const exsWithData=allExercises().filter(e=>getExerciseHistory(e.id).length>0);
+  const exsWithData=allExercises().concat(LEGACY_EXERCISES).filter(e=>getExerciseHistory(e.id).length>0);
   if(!exsWithData.length) return '<h3 class="section-title">📈 Progresión</h3><div class="card empty">Aún no hay historial. Registra sesiones para ver tu evolución.</div>';
   return `<h3 class="section-title">📈 Progresión por ejercicio</h3>
   <select id="progSel" style="max-width:320px;margin-bottom:18px;">
@@ -1627,8 +1612,11 @@ function importBackup(ev){
   r.onload=()=>{
     try{
       const parsed=JSON.parse(r.result);
-      if(parsed._version!==4){ const result=migrateIfNeeded(parsed); DATA = result.migrated?result.data:parsed; }
-      else { DATA=parsed; }
+      if(!isValidBackup(parsed)){ toast('Respaldo no válido: no se importó nada'); return; }
+      backupRaw(localStorage.getItem(STORAGE_KEY)); // copia de la información actual antes de sobrescribir
+      const result=migrateIfNeeded(parsed);
+      DATA = result.migrated ? result.data : parsed;
+      const def=defaultData(); for(const k in def){ if(!(k in DATA)) DATA[k]=def[k]; }
       save(); toast('Respaldo importado y migrado si era necesario'); renderTop(); renderView(currentView);
     }catch(e){ toast('Error: archivo JSON inválido'); }
   };
